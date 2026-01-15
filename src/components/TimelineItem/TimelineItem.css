@@ -1,0 +1,95 @@
+.timeline-item {
+  position: absolute;
+  border-radius: 6px;
+  border: 2px solid;
+  box-sizing: border-box;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: box-shadow 0.15s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.timeline-item.small-item {
+  cursor: move;
+}
+
+.timeline-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+  z-index: 10;
+}
+
+.timeline-item:active {
+  cursor: grabbing;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.item-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #333;
+  text-shadow: 
+    0 0 3px white,
+    0 0 5px white,
+    0 0 8px white,
+    1px 1px 0 white,
+    -1px -1px 0 white,
+    1px -1px 0 white,
+    -1px 1px 0 white;
+  white-space: nowrap;
+  padding: 0 4px;
+  text-align: left;
+  position: relative;
+  z-index: 1;
+}
+
+.item-name-input {
+  width: calc(100% - 16px);
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 4px;
+  outline: none;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  color: #333;
+  font-weight: 500;
+}
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  cursor: ew-resize;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 5;
+}
+
+.timeline-item:hover .resize-handle {
+  opacity: 1;
+}
+
+.resize-handle.hover-only {
+  width: 8px;
+  pointer-events: none;
+}
+
+.timeline-item:hover .resize-handle.hover-only {
+  pointer-events: auto;
+}
+
+.resize-handle-left {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.3), transparent);
+  border-radius: 6px 0 0 6px;
+}
+
+.resize-handle-right {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.3), transparent);
+  border-radius: 0 6px 6px 0;
+}

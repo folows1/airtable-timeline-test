@@ -1,0 +1,130 @@
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #fff;
+}
+
+.timeline-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.timeline-toolbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.help-text {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.help-text span {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.timeline-scroll-container {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background: #fff;
+  cursor: grab;
+}
+
+.timeline-scroll-container.is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.timeline-content {
+  min-width: 100%;
+  min-height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.timeline-lanes {
+  position: relative;
+  flex: 1;
+  min-height: 200px;
+  background: #fff;
+}
+
+.lane-background {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.lane-background.even {
+  background: #fff;
+}
+
+.lane-background.odd {
+  background: #fafafa;
+}
+
+.lane-item-wrapper {
+  position: absolute;
+  left: 0;
+}
+
+.grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #ddd;
+  pointer-events: none;
+}
+
+.grid-line.month-line {
+  background: #ccc;
+}
+
+.timeline-scroll-container::-webkit-scrollbar {
+  height: 12px;
+  width: 12px;
+}
+
+.timeline-scroll-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.timeline-scroll-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 6px;
+}
+
+.timeline-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+@media (max-width: 768px) {
+  .timeline-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+  }
+
+  .timeline-toolbar h1 {
+    font-size: 1.2rem;
+  }
+
+  .help-text {
+    display: none;
+  }
+}
